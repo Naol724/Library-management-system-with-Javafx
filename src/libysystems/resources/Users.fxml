@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<VBox prefHeight="620.0" prefWidth="980.0" spacing="15.0" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="libysystems.UserManagementController">
+
+    <!-- Header -->
+    <HBox alignment="CENTER_LEFT" spacing="20.0" style="-fx-padding: 15 25; -fx-background-color: #f8f9fa;">
+        <children>
+            <Label text="User Management (Admin Only)" 
+                   style="-fx-font-size: 24px; -fx-font-weight: bold; -fx-text-fill: #2c3e50;" />
+            <Region HBox.hgrow="ALWAYS" />
+            <Button text="Add New User" onAction="#handleAddUser" 
+                    style="-fx-background-color: #28a745; -fx-text-fill: white; 
+                           -fx-font-size: 14px; -fx-font-weight: bold;
+                           -fx-padding: 10 20; -fx-background-radius: 6;" />
+            <Button text="Back to Menu" onAction="#handleBackToMenu" 
+                    style="-fx-background-color: #6c757d; -fx-text-fill: white; 
+                           -fx-font-size: 14px; -fx-font-weight: bold;
+                           -fx-padding: 10 20; -fx-background-radius: 6;" />
+        </children>
+    </HBox>
+
+    <!-- Search & Filter -->
+    <HBox spacing="15.0" alignment="CENTER_LEFT" style="-fx-padding: 10 25;">
+        <TextField fx:id="txtSearch" promptText="Search by username..." prefWidth="450.0" 
+                   style="-fx-background-color: white; -fx-border-color: #ced4da; -fx-border-radius: 6;" />
+        <ComboBox fx:id="cmbRoleFilter" promptText="Filter by role" prefWidth="200.0" 
+                  style="-fx-background-color: white; -fx-border-color: #ced4da; -fx-border-radius: 6;" />
+    </HBox>
+
+    <!-- Main Table -->
+    <TableView fx:id="tableUsers" VBox.vgrow="ALWAYS" style="-fx-border-color: #dee2e6; -fx-background-color: white;">
+        <columns>
+            <TableColumn fx:id="colId" text="ID" prefWidth="80.0" />
+            <TableColumn fx:id="colUsername" text="Username" prefWidth="200.0" />
+            <TableColumn fx:id="colRole" text="Role" prefWidth="150.0" />
+            <TableColumn fx:id="colCreatedAt" text="Created Date" prefWidth="200.0" />
+        </columns>
+    </TableView>
+
+    <!-- Actions (bottom bar) -->
+    <HBox alignment="CENTER_RIGHT" spacing="15.0" style="-fx-padding: 15 25; -fx-background-color: #f8f9fa;">
+        <children>
+            <Button text="Edit Selected" onAction="#handleEditUser" 
+                    style="-fx-background-color: #ffc107; -fx-text-fill: black; -fx-font-size: 14px; -fx-font-weight: bold; -fx-padding: 10 20; -fx-background-radius: 6;" />
+            <Button text="Delete Selected" onAction="#handleDeleteUser" 
+                    style="-fx-background-color: #dc3545; -fx-text-fill: white; -fx-font-size: 14px; -fx-font-weight: bold; -fx-padding: 10 20; -fx-background-radius: 6;" />
+        </children>
+    </HBox>
+
+</VBox>

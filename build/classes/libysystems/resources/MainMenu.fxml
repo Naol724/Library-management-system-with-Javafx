@@ -1,0 +1,76 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.*?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<BorderPane prefHeight="580.0" prefWidth="920.0" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="libysystems.MainMenuController">
+
+    <top>
+        <VBox alignment="CENTER" spacing="12.0" style="-fx-padding: 20; -fx-background-color: #f8f9fa;">
+            <children>
+                <Label fx:id="lblWelcome" text="Welcome" 
+                       style="-fx-font-size: 26px; -fx-font-weight: bold; -fx-text-fill: #2c3e50;" />
+                <Separator prefWidth="Infinity" />
+            </children>
+        </VBox>
+    </top>
+
+    <center>
+        <ScrollPane fitToHeight="true" fitToWidth="true" style="-fx-background: transparent;">
+            <FlowPane alignment="CENTER" hgap="25" vgap="25" style="-fx-padding: 40;">
+                <children>
+
+                    <Button fx:id="btnManageBooks" text="Manage Books" 
+                            onAction="#openBooksManagement"
+                            prefWidth="240.0" prefHeight="100.0"
+                            style="-fx-background-color: #3498db; -fx-text-fill: white; 
+                                   -fx-font-size: 17px; -fx-font-weight: bold;
+                                   -fx-padding: 15; -fx-background-radius: 10;
+                                   -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.2), 8, 0, 0, 3);" />
+
+                    <Button fx:id="btnManageMembers" text="Manage Members" 
+                            onAction="#openMembersManagement"
+                            prefWidth="240.0" prefHeight="100.0"
+                            style="-fx-background-color: #27ae60; -fx-text-fill: white; 
+                                   -fx-font-size: 17px; -fx-font-weight: bold;
+                                   -fx-padding: 15; -fx-background-radius: 10;
+                                   -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.2), 8, 0, 0, 3);" />
+
+                    <Button fx:id="btnManageUsers" text="Manage Users (Admin)" 
+                            onAction="#openUserManagement"
+                            prefWidth="240.0" prefHeight="100.0"
+                            style="-fx-background-color: #e67e22; -fx-text-fill: white; 
+                                   -fx-font-size: 17px; -fx-font-weight: bold;
+                                   -fx-padding: 15; -fx-background-radius: 10;
+                                   -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.2), 8, 0, 0, 3);" />
+
+                    <Button fx:id="btnTransactions" text="Borrow / Return Books" 
+                            onAction="#openTransactions"
+                            prefWidth="240.0" prefHeight="100.0"
+                            style="-fx-background-color: #9b59b6; -fx-text-fill: white; 
+                                   -fx-font-size: 17px; -fx-font-weight: bold;
+                                   -fx-padding: 15; -fx-background-radius: 10;
+                                   -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.2), 8, 0, 0, 3);" />
+
+                </children>
+            </FlowPane>
+        </ScrollPane>
+    </center>
+
+    <bottom>
+        <HBox alignment="CENTER_RIGHT" spacing="20" style="-fx-padding: 20;">
+            <children>
+                <Button fx:id="btnLogout" text="Logout" 
+                        onAction="#logout"
+                        prefWidth="160.0" prefHeight="50.0"
+                        style="-fx-background-color: #c0392b; -fx-text-fill: white; 
+                               -fx-font-size: 16px; -fx-font-weight: bold;
+                               -fx-padding: 12 30; -fx-background-radius: 10;
+                               -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.2), 8, 0, 0, 3);" />
+            </children>
+        </HBox>
+    </bottom>
+
+</BorderPane>

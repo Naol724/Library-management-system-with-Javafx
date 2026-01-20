@@ -1,0 +1,72 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<VBox prefHeight="620.0" prefWidth="980.0" spacing="15.0" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="libysystems.MemberController">
+
+    <!-- Header -->
+    <HBox alignment="CENTER_LEFT" spacing="20.0" style="-fx-padding: 15 25; -fx-background-color: #f8f9fa;">
+        <children>
+            <Label text="Members Management" 
+                   style="-fx-font-size: 24px; -fx-font-weight: bold; -fx-text-fill: #2c3e50;" />
+            <Region HBox.hgrow="ALWAYS" />
+            <Button text="Add New Member" onAction="#handleAddMember" 
+                    style="-fx-background-color: #28a745; -fx-text-fill: white; 
+                           -fx-font-size: 14px; -fx-font-weight: bold;
+                           -fx-padding: 10 20; -fx-background-radius: 6;" />
+            <Button text="Refresh" onAction="#handleRefresh" 
+                    style="-fx-background-color: #17a2b8; -fx-text-fill: white; 
+                           -fx-font-size: 14px; -fx-font-weight: bold;
+                           -fx-padding: 10 20; -fx-background-radius: 6;" />
+            <Button text="Back to Menu" onAction="#handleBackToMenu" 
+                    style="-fx-background-color: #6c757d; -fx-text-fill: white; 
+                           -fx-font-size: 14px; -fx-font-weight: bold;
+                           -fx-padding: 10 20; -fx-background-radius: 6;" />
+        </children>
+    </HBox>
+
+    <!-- Search & Filter -->
+    <HBox spacing="15.0" alignment="CENTER_LEFT" style="-fx-padding: 10 25;">
+        <TextField fx:id="txtSearch" promptText="Search by name, email or phone..." prefWidth="450.0" 
+                   style="-fx-background-color: white; -fx-border-color: #ced4da; -fx-border-radius: 6;" />
+        <ComboBox fx:id="cmbStatusFilter" promptText="Filter by status" prefWidth="200.0" 
+                  style="-fx-background-color: white; -fx-border-color: #ced4da; -fx-border-radius: 6;" />
+    </HBox>
+
+    <!-- Main Table -->
+    <TableView fx:id="tableMembers" VBox.vgrow="ALWAYS" style="-fx-border-color: #dee2e6; -fx-background-color: white;">
+        <columns>
+            <TableColumn fx:id="colId" text="ID" prefWidth="60.0" />
+            <TableColumn fx:id="colName" text="Full Name" prefWidth="250.0" />
+            <TableColumn fx:id="colEmail" text="Email" prefWidth="220.0" />
+            <TableColumn fx:id="colPhone" text="Phone" prefWidth="140.0" />
+            <TableColumn fx:id="colAddress" text="Address" prefWidth="220.0" />
+            <TableColumn fx:id="colJoinDate" text="Join Date" prefWidth="140.0" />
+            <TableColumn fx:id="colStatus" text="Status" prefWidth="100.0" />
+        </columns>
+    </TableView>
+
+    <!-- Actions (bottom bar) -->
+    <HBox alignment="CENTER_RIGHT" spacing="15.0" style="-fx-padding: 15 25; -fx-background-color: #f8f9fa;">
+        <children>
+            <Button text="Edit Selected" onAction="#handleEditMember" 
+                    style="-fx-background-color: #ffc107; -fx-text-fill: black; -fx-font-size: 14px; -fx-font-weight: bold; -fx-padding: 10 20; -fx-background-radius: 6;" />
+            <Button text="Delete Selected" onAction="#handleDeleteMember" 
+                    style="-fx-background-color: #dc3545; -fx-text-fill: white; -fx-font-size: 14px; -fx-font-weight: bold; -fx-padding: 10 20; -fx-background-radius: 6;" />
+        </children>
+    </HBox>
+
+</VBox>
+                    style="-fx-background-color: #ffc107; -fx-text-fill: black; 
+                           -fx-font-size: 14px; -fx-font-weight: bold;
+                           -fx-padding: 10 20; -fx-background-radius: 6;" />
+            <Button text="Delete Selected" onAction="#handleDeleteMember" 
+                    style="-fx-background-color: #dc3545; -fx-text-fill: white; 
+                           -fx-font-size: 14px; -fx-font-weight: bold;
+                           -fx-padding: 10 20; -fx-background-radius: 6;" />
+        </children>
+    </HBox>
+
+</VBox>
